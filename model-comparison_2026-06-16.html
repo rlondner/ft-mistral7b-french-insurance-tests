@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model Comparison — 2026-06-16</title><style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e6e8ef;
+  --line-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-soft: #e0e9ff;
+  --good: #047857;
+  --good-soft: #d1fae5;
+  --gold: #b8860b;
+  --gold-soft: #fef3c7;
+  --silver: #4b5563;
+  --silver-soft: #e5e7eb;
+  --bronze: #9a3412;
+  --bronze-soft: #fde6d3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 40px 28px 64px; }
+header.report-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.title-block h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+.title-block .subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+.meta-block {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.meta-block .meta-item { display: flex; flex-direction: column; }
+.meta-block .meta-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+.meta-block .meta-value {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+section.card > .card-head {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+section.card .card-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+section.card .card-caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #fafbfd;
+  white-space: nowrap;
+}
+thead th.num, tbody td.num { text-align: right; }
+tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f8fafc; }
+td.model-name { font-weight: 500; color: var(--ink); }
+td.rank { width: 1%; padding-right: 8px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: #f1f5f9;
+  border: 1px solid var(--line-strong);
+}
+.pill.rank-1 { color: var(--gold);   background: var(--gold-soft);   border-color: #f1d180; }
+.pill.rank-2 { color: var(--silver); background: var(--silver-soft); border-color: #cbd2dc; }
+.pill.rank-3 { color: var(--bronze); background: var(--bronze-soft); border-color: #f1bf94; }
+td.best {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: #1e3a8a;
+  position: relative;
+}
+tbody tr.leader td { background: #fffaeb; }
+tbody tr.leader:hover td { background: #fff4d6; }
+tbody tr.leader td.model-name { font-weight: 600; }
+footer.report-footer {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .container { padding: 24px 16px 40px; }
+  header.report-header { flex-direction: column; align-items: flex-start; }
+}
+</style></head><body><div class="container"><header class="report-header"><div class="title-block"><h1>Model Comparison</h1><div class="subtitle">3 models • 150 scored responses</div></div><div class="meta-block"><div class="meta-item"><span class="meta-label">Generated</span><span class="meta-value">2026-06-16 01:05</span></div><div class="meta-item"><span class="meta-label">Source</span><span class="meta-value">scored.csv</span></div><div class="meta-item"><span class="meta-label">Rows (raw)</span><span class="meta-value">150</span></div><div class="meta-item"><span class="meta-label">Rows (used)</span><span class="meta-value">150</span></div></div></header><section class="card"><div class="card-head"><div class="card-title">Leaderboard</div><div class="card-caption">Mean overall score per model (0–5, higher is better)</div></div><div class="table-wrap"><table><thead><tr><th class="num">#</th><th class="">Model</th><th class="num">mean_overall</th><th class="num">n</th></tr></thead><tbody><tr class="leader"><td class="rank"><span class="pill rank-1">1</span></td><td class="model-name">mistral-insurance-fr</td><td class="num best">3.66</td><td class="num">50</td></tr><tr><td class="rank"><span class="pill rank-2">2</span></td><td class="model-name">mistral-insurance-fr-gguf-q8</td><td class="num">2.94</td><td class="num">50</td></tr><tr><td class="rank"><span class="pill rank-3">3</span></td><td class="model-name">mistral:7b</td><td class="num">1.40</td><td class="num">50</td></tr></tbody></table></div></section><section class="card"><div class="card-head"><div class="card-title">Per-category mean overall</div><div class="card-caption">Mean overall score broken down by question category (higher is better)</div></div><div class="table-wrap"><table><thead><tr><th class="">Model</th><th class="num">new</th><th class="num">paraphrased</th><th class="num">verbatim</th></tr></thead><tbody><tr class="leader"><td class="model-name">mistral-insurance-fr</td><td class="num best">2.60</td><td class="num best">3.45</td><td class="num best">4.40</td></tr><tr><td class="model-name">mistral-insurance-fr-gguf-q8</td><td class="num">1.80</td><td class="num">3.05</td><td class="num">3.40</td></tr><tr><td class="model-name">mistral:7b</td><td class="num">2.00</td><td class="num">1.55</td><td class="num">0.95</td></tr></tbody></table></div></section><section class="card"><div class="card-head"><div class="card-title">Per-dimension mean</div><div class="card-caption">Mean score on each judge dimension and overall (higher is better)</div></div><div class="table-wrap"><table><thead><tr><th class="">Model</th><th class="num">factual_accuracy</th><th class="num">completeness</th><th class="num">french_quality</th><th class="num">format_adherence</th><th class="num">overall</th></tr></thead><tbody><tr class="leader"><td class="model-name">mistral-insurance-fr</td><td class="num best">3.64</td><td class="num best">3.74</td><td class="num">4.68</td><td class="num best">4.36</td><td class="num best">3.66</td></tr><tr><td class="model-name">mistral-insurance-fr-gguf-q8</td><td class="num">3.28</td><td class="num">2.98</td><td class="num">4.34</td><td class="num">4.30</td><td class="num">2.94</td></tr><tr><td class="model-name">mistral:7b</td><td class="num">1.44</td><td class="num">2.00</td><td class="num best">4.76</td><td class="num">1.66</td><td class="num">1.40</td></tr></tbody></table></div></section><section class="card"><div class="card-head"><div class="card-title">Latency</div><div class="card-caption">Median latency (lower is better) and median throughput (higher is better)</div></div><div class="table-wrap"><table><thead><tr><th class="">Model</th><th class="num">median_latency_ms</th><th class="num">median_tps</th></tr></thead><tbody><tr class="leader"><td class="model-name">mistral-insurance-fr</td><td class="num">5,940.5</td><td class="num">92.8</td></tr><tr><td class="model-name">mistral-insurance-fr-gguf-q8</td><td class="num best">3,073.0</td><td class="num">74.9</td></tr><tr><td class="model-name">mistral:7b</td><td class="num">8,718.0</td><td class="num best">109.0</td></tr></tbody></table></div></section><footer class="report-footer"><span>Source: .\outputs\scored.csv</span><span>Generated by summarize.py at 2026-06-16 01:05:44</span></footer></div></body></html>
