@@ -7,8 +7,8 @@ Reproducible benchmark comparing a base **Mistral 7B** model against two fine-tu
 | Tag (Ollama)                     | Description                                                                              | System prompt at inference |
 | -------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------- |
 | `mistral:7b`                     | Stock Mistral 7B v0.3 (Ollama's default base model)                                       | **YES** (training preamble) |
-| `mistral-insurance-fr`           | LoRA fine-tuned on French insurance HCP — merged FP16 — [HF: goldthinger/mistral7b-french-insurance](https://huggingface.co/goldthinger/mistral7b-french-insurance) | NO                         |
-| `mistral-insurance-fr-gguf-q8`   | Same fine-tune, GGUF Q8 quantized — [HF: goldthinger/mistral7b-french-insurance-GGUF](https://huggingface.co/goldthinger/mistral7b-french-insurance-GGUF) | NO                         |
+| `mistral-insurance-fr`           | LoRA fine-tuned on French insurance HCP — merged FP16 — [HF: rlondner/mistral7b-french-insurance](https://huggingface.co/rlondner/mistral7b-french-insurance) | NO                         |
+| `mistral-insurance-fr-gguf-q8`   | Same fine-tune, GGUF Q8 quantized — [HF: rlondner/mistral7b-french-insurance-GGUF](https://huggingface.co/rlondner/mistral7b-french-insurance-GGUF) | NO                         |
 
 The asymmetric system prompt is intentional: it tests whether the fine-tune internalized the persona. The base model gets the original training preamble for fairness; the fine-tuned variants must rely on what they learned.
 
@@ -32,13 +32,13 @@ The two fine-tuned variants are published on Hugging Face; pull them into Ollama
 
 ```powershell
 # Q8 (recommended — smaller, faster)
-ollama pull hf.co/goldthinger/mistral7b-french-insurance-GGUF:Q8_0
-ollama cp hf.co/goldthinger/mistral7b-french-insurance-GGUF:Q8_0 mistral-insurance-fr-gguf-q8
+ollama pull hf.co/rlondner/mistral7b-french-insurance-GGUF:Q8_0
+ollama cp hf.co/rlondner/mistral7b-french-insurance-GGUF:Q8_0 mistral-insurance-fr-gguf-q8
 
 # Merged FP16 LoRA (larger; see the merged repo for the exact GGUF tag if applicable)
-# See https://huggingface.co/goldthinger/mistral7b-french-insurance
-ollama pull hf.co/goldthinger/mistral7b-french-insurance:latest
-ollama cp hf.co/goldthinger/mistral7b-french-insurance:latest mistral-insurance-fr
+# See https://huggingface.co/rlondner/mistral7b-french-insurance
+ollama pull hf.co/rlondner/mistral7b-french-insurance:latest
+ollama cp hf.co/rlondner/mistral7b-french-insurance:latest mistral-insurance-fr
 ```
 
 Verify all three are present:
@@ -235,4 +235,4 @@ See `SPEC.md` for the full design rationale and `PLAN.md` for the implementation
 
 ## License
 
-The training data, fine-tuned model weights, and this benchmark suite are released by [@goldthinger](https://huggingface.co/goldthinger) — see the respective HF repos for licensing.
+The training data, fine-tuned model weights, and this benchmark suite are released by [@rlondner](https://huggingface.co/rlondner) — see the respective HF repos for licensing.
